@@ -29,3 +29,9 @@ const observer = new IntersectionObserver((entries) => {
 }, { threshold: 0.12 });
 
 reveals.forEach((element) => observer.observe(element));
+
+// Keep content visible if a browser skips intersection callbacks or the page
+// is exported/captured before it has been scrolled.
+window.setTimeout(() => {
+  reveals.forEach((element) => element.classList.add("visible"));
+}, 900);
